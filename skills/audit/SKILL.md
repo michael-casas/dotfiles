@@ -2,7 +2,7 @@
 name: audit
 description: Run the Single Pass to Purity review cycle on a pull request or candidate - as the one dedicated critic (score the head N/5 on the five-point rubric, assign every finding to an owner with a file:line anchor and the exact PR review comment, and deliver the complete path from N/5 to 5/5 upfront in ONE GitHub review), or as the merge owner verifying the Correct round against that list. Use whenever a task mentions a critic round, PR review verdict, N/5 score, path to 5/5, findings ledger, audit report, or Purity.
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Audit — Single Pass to Purity
@@ -11,7 +11,7 @@ One critic round per claim. The critic's single report must let the implementer 
 
 ## Cycle
 
-The cycle is stated once in PURITY (ratified 2026-10-07): `/Users/mcasa_atlantis/Documents/vaults/Agent Wiki/standards/PURITY.md`, identical to `docs/standards/PURITY.md` in `michael-casas/workspace`. In one line: Implement, one Critic round, Correct, owner verification, merge at 5/5. This skill is the procedure, not the law. Roster law: one dedicated GPT 6.1 Sol critic per project, never the PR's author, no second reviewer.
+The cycle is stated once in PURITY (ratified 2026-10-07): the Agent Wiki's `standards/PURITY.md` (1.1.0) is canonical. The copy at `docs/standards/PURITY.md` in `michael-casas/workspace` is older (1.0.0) and is not the law where they differ. In one line: Implement, one Critic round, Correct, owner verification, merge at 5/5. This skill is the procedure, not the law. Roster law: one dedicated GPT 6.1 Sol critic per project, never the PR's author, no second reviewer.
 
 ## Read first
 
@@ -37,9 +37,9 @@ Stop if the head, the base, the write surface or your independence is ambiguous,
 
 Apply exactly the path-to-5/5 list, one commit per requirement where practical, citing the requirement ID; run each validator; report the new head with a per-requirement evidence table. Nothing outside the list enters the Correct round.
 
-## Verification (merge owner: General or Lieutenant)
+## Verification (merge owner: the project's REP)
 
-Deterministic checklist, no new judgment: for each requirement ID, re-run its validator on the Correct head and record done with evidence, or not done; re-check each earned point's preservation evidence, scope, required checks on that head and Founder gates. All done, nothing regressed → 5/5 → merge under the grant. A not-done item returns to the implementer with the same list, recorded as a return; a second failed verification, a regressed point, a scope change or an unsatisfiable host approval rule is escalated to the General or the Founder; a defect outside the list is a new claim or a Founder decision. Never a further unnamed implementation round, never a second critic round.
+Deterministic checklist, no new judgment: for each requirement ID, re-run its validator on the Correct head and record done with evidence, or not done; re-check each earned point's preservation evidence, scope, required checks on that head and Founder gates. All done, nothing regressed → 5/5 → merge under the grant. A not-done item returns to the implementer with the same list, recorded as a return; a second failed verification, a regressed point, a scope change or an unsatisfiable host approval rule is escalated to the Founder; a defect outside the list is a new claim or a Founder decision. Never a further unnamed implementation round, never a second critic round.
 
 ## Provenance
 

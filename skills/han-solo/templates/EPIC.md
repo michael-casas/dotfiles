@@ -52,7 +52,7 @@ After introspection, every approved child in the delivery scope is included or e
 
 ## Delivery and aggregate completion
 
-- Claim, worktree, branch and PR: <implementing Sergeant's seat; one leased treehouse slot (`<repo>/.treehouse/`, opened in Herdr) and one PR per repository for the whole claim of 1–3 Epics; branch name carries no meaning, recommended `<type>/<slug>`>.
+- Claim, worktree, branch and PR: <implementing WRK seat; one leased treehouse slot (`<repo>/.treehouse/`, opened in Herdr) and one PR per repository for the whole claim of 1–3 Epics; branch name carries no meaning, recommended `<type>/<slug>`>.
 - Commit, push and PR-readiness authority: <exact grant>.
 - Jira read/write authority: <default read only; exact granted writes if any>.
 - Aggregate gates: <resolved checks, integration, public surface, cleanup>.

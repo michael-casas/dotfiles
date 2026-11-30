@@ -2,9 +2,9 @@
 
 ## 1. Roles
 
-- **Implementer** (a Sergeant): delivers the Implement head, stops at READY_FOR_REVIEW; later applies the Correct round.
-- **Critic** (the project's one dedicated GPT 6.1 Sol seat): one round, one report, one GitHub review. Read-only on product source; writes only its report, the GitHub review and temporary tests inside a disposable snapshot.
-- **Owner** (the project's Lieutenant; the General for the Workspace repository): verifies the Correct round against the critic's list and merges at 5/5 under its grant.
+- **Implementer** (a WRK): delivers the Implement head, stops at READY_FOR_REVIEW; later applies the Correct round.
+- **Critic** (CRT, the project's one dedicated GPT 6.1 Sol seat): one round, one report, one GitHub review. Read-only on product source; writes only its report, the GitHub review and temporary tests inside a disposable snapshot.
+- **Owner** (the project's REP): verifies the Correct round against the critic's list and merges at 5/5 under its grant.
 
 The critic is never the PR's author and there is never a second reviewer. The critic that repairs anything loses its verdict for that repair.
 
@@ -82,8 +82,8 @@ Deterministic, no new judgment. For each requirement ID in the path to 5/5, on t
 
 Then the earned points: each preservation evidence re-checked on the Correct head; scope unchanged; required checks green on that head; Founder gates closed.
 
-- All rows done and nothing regressed, required checks green on that head, no Founder gate open → the claim is `5/5` and the owner merges under its grant (Lieutenant: its project; General: Workspace only). Record the verification as a closure record appended beside the critic's verdict (`verdicts.md`); the original N/5 stays, the verified arithmetic is shown separately.
-- A row not done → back to the implementer with the same list, recorded as a return; no new findings are added by the owner. A Correct head that fails verification a second time, a regressed earned point, a scope change, or a host approval rule the owner cannot satisfy → escalate to the General or the Founder; never a further unnamed implementation round.
+- All rows done and nothing regressed, required checks green on that head, no Founder gate open → the claim is `5/5` and the owner merges under its grant (the REP: its own project only). Record the verification as a closure record appended beside the critic's verdict (`verdicts.md`); the original N/5 stays, the verified arithmetic is shown separately.
+- A row not done → back to the implementer with the same list, recorded as a return; no new findings are added by the owner. A Correct head that fails verification a second time, a regressed earned point, a scope change, or a host approval rule the owner cannot satisfy → escalate to the Founder; never a further unnamed implementation round.
 - A defect outside the list that the owner cannot ignore → a new claim, or a Founder decision; never a second critic round.
 - Where the project uses Jira lifecycle markers, the implementer's `#review` marker and the Jira read-back precede the merge (AUDIT.md, solo review profile).
 
