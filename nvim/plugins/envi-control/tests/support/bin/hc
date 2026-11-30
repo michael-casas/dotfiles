@@ -1,0 +1,17 @@
+#!/bin/sh
+# The stub `hc` for envi-control's suites (DESIGN §7.1). It never reaches a
+# real herdr-core. Every call is logged to $HC_STUB_DIR/calls.jsonl.
+#
+#   hc connect             one JSON-RPC request on stdin -> rpc.jsonl; replies
+#                          from replies/<method>.json or a default
+#   hc attach … <t>        prints "stub-attach <t>", then blocks until killed
+#   hc events --json       prints snapshot.json (or {"terminals":[]}), blocks
+#   hc <word> --json …     replies/<word>.json, or a default
+#   HC_STUB_FAIL=down      exit 1 with {"error":{"message":"core not running",…}}
+#   HC_STUB_FAIL=timeout   sleep past any adapter timeout
+#   HC_STUB_FAIL=refused:<kind>  JSON-RPC error with data.kind = <kind>
+#   HC_STUB_FAIL_METHOD=m  apply HC_STUB_FAIL only to RPC method m
+set -u
+: "${HC_STUB_DIR:?HC_STUB_DIR must be set: refusing to run without a stub folder}"
+here=$(cd "$(dirname "$0")/.." && pwd)
+exec python3 -I "$here/hc_stub.py" "$@"
