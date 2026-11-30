@@ -75,6 +75,14 @@ question resume and the safe old-client timeout fallback.
 | nvim quits | every view ends, every program keeps running |
 | nvim attaches to a session | its layout returns with the terminals live; its other terminals are listed as buffers |
 
+### The viewer port (for envi-control)
+
+envi-control (`nvim/plugins/envi-control`) enforces the terminal law: every terminal is a herdr-core terminal. `nvim/lua/plugins/envi-control.lua` passes it hcmux's functions as a port, so the lib never requires hcmux. It relies on three things here:
+
+- **The marker comes first.** A viewer buffer gets `b:hcmux_addr` *before* its `jobstart`, because `TermOpen` fires inside `jobstart` and the law tells viewers from plain terminals by that marker. A failed start restores the old value.
+- **`term.adopt(buf, addr, { on_exit })`** turns a caller's own buffer into the viewer of `addr` and returns the job id. The caller's `on_exit` still runs, and the buffer keeps its listed state. Snacks' `termopen` is rerouted this way.
+- **`core.run(argv, { env = … })`** passes the environment in `terminal.run`'s `env` parameter only. With `env` set there is no CLI fallback, because `hc run` has no `--env`.
+
 ## Sessions (`session.lua`)
 
 herdr-core is the single source of session truth. A session is a core

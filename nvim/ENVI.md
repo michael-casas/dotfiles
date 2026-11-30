@@ -101,6 +101,44 @@ T3 thread buffers show **T3 updating…** during a desktop update and
 
 Full reference: `nvim/lua/hcmux/README.md`.
 
+## envi-control: the control plane and the terminal law
+
+Full Neovim, in Alacritty, is envi's control plane on herdr-core; the Herdr app is not in the control path. The lib is `nvim/plugins/envi-control` (its `README.md` is the full reference), and the window config is `alacritty/` (`alacritty/README.md`). This is slice 1.
+
+**The law.** Inside envi, every terminal runs in herdr-core and is shown through an `hc` pane.
+
+- `jobstart{term=true}` and `termopen` are rerouted before the program starts. So LazyVim's `<C-/>`, `<leader>ft`, `<leader>fT` and any Snacks or plugin terminal are hc-backed, with no change to their keys.
+- A typed `:terminal [cmd]` (and `:te`, `:ter`, …) becomes `:OpenTerminal [cmd]`.
+- A scripted plain terminal is caught by a `TermOpen` backstop, which stops it and says why. The statusline shows `LAW n`.
+- Agents no longer fall back to a plain terminal without `hc`.
+- **Escape hatches:** `:PlainTerminal [cmd]` gives a terminal that is not kept, and the statusline shows `PLAIN`. `ENVI_LAW=warn` only reports; `ENVI_LAW=off` removes the law.
+
+When core is unreachable, terminal commands refuse and tell you to run `:CheckCore` and start core from a shell. envi never starts, stops or updates core, and the statusline shows `core ✗`.
+
+| Keys / command | What |
+|---|---|
+| `<leader>tt` / `:OpenTerminal [cmd]` | New herdr-core terminal in this window (no cmd: a shell) |
+| `<leader>tl`, `<leader>tj` / `:SplitTerminal {left\|right\|above\|below\|tab\|float} [cmd]` | Terminal in a split to the right / below (or a tab, a float) |
+| `<leader>tp` / `:PickTerminal` | Pick a live terminal |
+| `<leader>tr` / `:RenameTerminal [title]` | Rename this terminal (a label every Neovim sees) |
+| `<leader>tx` / `:KillTerminal[!] [t]` | End a terminal's program and remove it. **Asks** (`!` skips) |
+| `:CheckCore` | herdr-core state, version, pid, live terminals and the event stream |
+| `:PlainTerminal [cmd]` | The escape hatch: a plain Neovim terminal, not kept |
+| Cmd+Enter, Cmd+D, Cmd+T, Cmd+W (macOS, in Alacritty) | `:SplitTerminal right`, `:SplitPane right`, `:OpenTab`, `:ClosePane`. Cmd+W closes a pane, **never quits Alacritty**; a terminal in it keeps running |
+
+`<leader>t` is the which-key group "terminals (herdr-core)". `<C-\>` and `<leader>m` (hcmux) are unchanged; keeping `<leader>m` is provisional.
+
+Tests:
+
+```sh
+nvim/plugins/envi-control/tests/run-lua.sh         # unit suites (stub hc)
+nvim/plugins/envi-control/tests/e2e/run-config.sh  # the law under this checkout's real config
+nvim -l nvim/plugins/envi-control/scripts/check-keys.lua
+alacritty/check.sh
+```
+
+`nvim/bin/test/run.sh` runs the unit suites and the key check.
+
 ## emmet-md
 
 For Markdown Emmet, type an abbreviation on its own Markdown line without
