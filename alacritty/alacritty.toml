@@ -18,6 +18,7 @@ padding = { x = 4, y = 4 }
 dynamic_padding = true
 decorations = "Full"
 dynamic_title = true # Neovim sets the title
+startup_mode = "Maximized"
 
 [font]
 size = 14.0
