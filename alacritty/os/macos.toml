@@ -1,0 +1,21 @@
+# macOS: the shell and every key binding (imported by alacritty.toml through
+# ~/.config/alacritty/os.toml). The Cmd extras must match
+# nvim/plugins/envi-control/lua/envi-control/keys.lua; check.sh compares them.
+
+[terminal]
+# A login shell builds the PATH (Homebrew, ~/.local/bin) that a Dock launch lacks.
+shell = { program = "/opt/homebrew/bin/bash", args = ["-lc", "exec \"$HOME/.dotfiles/alacritty/bin/envi-alacritty\""] }
+
+[keyboard]
+bindings = [
+  # ── Cmd extras: sent to Neovim as <D-…> (CSI u, modifier 9 = super) ──
+  { key = "Enter", mods = "Command", chars = "\u001b[13;9u" },  # <D-CR> :SplitTerminal right
+  { key = "D", mods = "Command", chars = "\u001b[100;9u" },     # <D-d>  :SplitPane right
+  { key = "T", mods = "Command", chars = "\u001b[116;9u" },     # <D-t>  :OpenTab (was CreateNewTab)
+  { key = "W", mods = "Command", chars = "\u001b[119;9u" },     # <D-w>  :ClosePane (was Quit)
+  # ── defaults that would swallow keys or surprise ──
+  { key = "N", mods = "Command", action = "None" },                  # no second window on one session
+  { key = "Space", mods = "Control|Shift", action = "ReceiveChar" }, # Alacritty's own Vi mode
+  { key = "]", mods = "Command|Shift", action = "None" },            # SelectNextTab: there are no Alacritty tabs
+  { key = "[", mods = "Command|Shift", action = "None" },            # SelectPreviousTab
+]

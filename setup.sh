@@ -81,6 +81,21 @@ if [[ -f "$DOTFILES_DIR/ghostty/config" ]] && [[ "$OSTYPE" == darwin* ]]; then
     ln -sf "$DOTFILES_DIR/ghostty/config" "$GHOSTTY_DIR/config"
 fi
 
+# --- Alacritty (envi's window: full Neovim on herdr-core; see alacritty/README.md) ---
+if [[ -d "$DOTFILES_DIR/alacritty" ]]; then
+    echo "==> Linking alacritty config..."
+    mkdir -p "$HOME/.config/alacritty"
+    case "$OSTYPE" in
+        darwin*) ALACRITTY_OS=macos ;;
+        linux*)  ALACRITTY_OS=linux ;;
+        *)       ALACRITTY_OS="" ;;
+    esac
+    ln -sf "$DOTFILES_DIR/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
+    if [[ -n "$ALACRITTY_OS" ]]; then
+        ln -sf "$DOTFILES_DIR/alacritty/os/$ALACRITTY_OS.toml" "$HOME/.config/alacritty/os.toml"
+    fi
+fi
+
 # --- PostgreSQL ---
 if [[ -f "$DOTFILES_DIR/postgres/.psqlrc" ]]; then
     echo "==> Linking psql config..."

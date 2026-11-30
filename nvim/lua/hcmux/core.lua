@@ -186,7 +186,9 @@ end
 
 --- Start a program in a new core terminal. Returns its address.
 ---@param argv string[]|nil program and args; nil/empty = the machine's shell
----@param o? {cwd?:string, name?:string, labels?:table<string,string>, size?:{cols:integer, rows:integer}, display?:{fg?:string, bg?:string, cursor?:string}}
+---@param o? {cwd?:string, name?:string, labels?:table<string,string>, size?:{cols:integer, rows:integer}, display?:{fg?:string, bg?:string, cursor?:string}, env?:table<string,string>}
+--- env: environment for the program. It travels only in terminal.run's `env`
+--- parameter; `hc run` has no --env, so with env set there is no CLI fallback.
 function M.run(argv, o)
   o = o or {}
   local labels = vim.tbl_extend("force", { [M.LABEL] = "1" }, o.labels or {})
@@ -214,10 +216,14 @@ function M.run(argv, o)
     no_notify = true,
     display = M.display(o.display),
     size = o.size,
+    env = (o.env and next(o.env)) and o.env or nil,
   })
 
   if refused then
     return nil, err -- the core answered: no point retrying through the CLI
+  end
+  if not (res and res.address) and o.env and next(o.env) then
+    return nil, err or "terminal.run failed" -- never put env on a command line
   end
   if not (res and res.address) then
     -- Fallback: the CLI (no display or size), if `hc connect` itself failed.

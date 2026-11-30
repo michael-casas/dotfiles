@@ -1,0 +1,12 @@
+# Linux: the shell and the key bindings (imported by alacritty.toml through
+# ~/.config/alacritty/os.toml). No <D-…> extras on Linux, by the keys policy.
+
+[terminal]
+shell = { program = "/usr/bin/bash", args = ["-lc", "exec \"$HOME/.dotfiles/alacritty/bin/envi-alacritty\""] }
+
+[keyboard]
+bindings = [
+  { key = "Space", mods = "Control|Shift", action = "ReceiveChar" }, # Alacritty's own Vi mode
+  { key = "F", mods = "Control|Shift", action = "ReceiveChar" },     # SearchForward
+  { key = "B", mods = "Control|Shift", action = "ReceiveChar" },     # SearchBackward
+]
