@@ -1,0 +1,57 @@
+name: Epic
+description: A parent issue that groups sub-issues.
+title: "Epic: "
+labels: ["type:epic"]
+body:
+  - type: markdown
+    attributes:
+      value: Add children as GitHub sub-issues, not as a task list. Use a milestone per slice.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: The goal, and links to merged PRs (#N).
+    validations:
+      required: true
+  - type: textarea
+    id: children
+    attributes:
+      label: Planned sub-issues
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions
+      description: Settled rulings, recorded here rather than as open issues.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: Every sub-issue is closed.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - nvim
+        - envi-control
+        - hcmux
+        - snippets
+        - alacritty
+        - herdr
+        - agents
+        - setup
+        - nx
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: This repository is public.
+      options:
+        - label: No private project names, customers, hosts, absolute home paths, tokens or internal links appear above.
+          required: true

@@ -1,0 +1,66 @@
+name: Bug
+description: Something is broken.
+title: "fix: "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: Actual behaviour, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Exact steps or commands, from a clean state where possible.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, terminal, Neovim version, commit. No host names or home paths.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Logs, screenshots or test output.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Include the regression test that proves the fix.
+      value: |
+        - [ ] A test fails before the fix and passes after it.
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - nvim
+        - envi-control
+        - hcmux
+        - snippets
+        - alacritty
+        - herdr
+        - agents
+        - setup
+        - nx
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: This repository is public.
+      options:
+        - label: No private project names, customers, hosts, absolute home paths, tokens or internal links appear above.
+          required: true

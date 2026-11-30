@@ -1,0 +1,57 @@
+name: Feature
+description: A new capability or behaviour.
+title: "feat: "
+labels: ["type:feat"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What problem this solves and why now. Link related issues and PRs with #N.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in, and what is explicitly out.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable outcomes that define done.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - nvim
+        - envi-control
+        - hcmux
+        - snippets
+        - alacritty
+        - herdr
+        - agents
+        - setup
+        - nx
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Design notes, measurements or prior discussion this rests on.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: This repository is public.
+      options:
+        - label: No private project names, customers, hosts, absolute home paths, tokens or internal links appear above.
+          required: true

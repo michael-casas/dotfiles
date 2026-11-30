@@ -1,0 +1,58 @@
+name: Review finding
+description: A nonblocking finding from a PR review, tracked as a follow-up.
+body:
+  - type: input
+    id: finding-id
+    attributes:
+      label: Finding ID
+      description: The reviewer's ID, kept in the issue title too (e.g. "SNIP-44").
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Classification
+      description: Add the matching finding:minor or finding:advisory label, and a type label (bug, test or docs).
+      options:
+        - minor
+        - advisory
+    validations:
+      required: true
+  - type: input
+    id: pr
+    attributes:
+      label: Reviewed PR
+      description: "#N"
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Finding
+      description: Where (repo paths), what is wrong, and its reach.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: How it was reproduced or measured.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: The validator that closes it, or "closed as accepted, with the reason".
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: This repository is public.
+      options:
+        - label: No private project names, customers, hosts, absolute home paths, tokens or internal links appear above.
+          required: true
