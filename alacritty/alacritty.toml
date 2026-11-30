@@ -9,6 +9,8 @@ live_config_reload = true
 
 [env]
 ENVI_TERMINAL = "alacritty"
+# Apps started from Finder or the Dock get no LANG; ble.sh and Neovim need UTF-8.
+LANG = "en_US.UTF-8"
 
 [window]
 option_as_alt = "OnlyLeft" # macOS only: left Option is Alt (<M-…>), right Option types symbols
