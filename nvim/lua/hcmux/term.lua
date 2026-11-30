@@ -136,17 +136,25 @@ end
 -- arguments reach hc only as "$@", never as shell text.
 local VIEWER = { "/bin/sh", "-c", "printf '\\033%s' 7; exec \"$@\"", "hcmux-viewer" }
 
--- Start the viewer in the current (empty) buffer.
-local function start_viewer(buf, addr)
+-- Start the viewer in the current (empty) buffer. Returns the job id.
+-- caller_exit: another on_exit to run too (a caller adopting its own buffer).
+local function start_viewer(buf, addr, caller_exit)
   vim.b[buf].hcmux_closing = nil
   local cmd = vim.list_extend(vim.list_slice(VIEWER), { "hc", "attach", "--history", tostring(M.config.history), addr })
   local opts = {
-    on_exit = function(_, code)
+    on_exit = function(job, code, event)
+      if caller_exit then
+        pcall(caller_exit, job, code, event)
+      end
       vim.schedule(function()
         M._viewer_exited(buf, addr, code)
       end)
     end,
   }
+  -- The marker goes on before the job starts: TermOpen fires inside jobstart,
+  -- and the terminal law (envi-control) tells viewers from plain terminals by it.
+  local had = vim.b[buf].hcmux_addr
+  vim.b[buf].hcmux_addr = addr
   local ok, job
   if vim.fn.has("nvim-0.11") == 1 then
     opts.term = true
@@ -154,18 +162,34 @@ local function start_viewer(buf, addr)
   else
     ok, job = pcall(vim.fn.termopen, cmd, opts)
   end
-  if not ok or job <= 0 then
+  if not ok or type(job) ~= "number" or job <= 0 then
+    vim.b[buf].hcmux_addr = had
     vim.notify("hcmux: could not attach " .. addr .. ": " .. tostring(job), vim.log.levels.ERROR)
     return false
   end
-  vim.b[buf].hcmux_addr = addr
   require("config.panel-close").bind(buf, function()
     M.detach(buf)
   end, "Detach terminal")
   vim.b[buf].hcmux_lazy = nil
   vim.bo[buf].buflisted = true
   set_name(buf, addr)
-  return true
+  return job
+end
+
+--- Turn a caller's own (current, empty) buffer into the viewer of `addr`,
+--- keeping its listed state. For the terminal law: a plugin that asked for a
+--- terminal gets a viewer instead. Returns the viewer's job id.
+---@param o? {on_exit?: function}
+function M.adopt(buf, addr, o)
+  local listed = vim.bo[buf].buflisted
+  local job = vim.api.nvim_buf_call(buf, function()
+    return start_viewer(buf, addr, o and o.on_exit)
+  end)
+  if not job then
+    return nil
+  end
+  vim.bo[buf].buflisted = listed
+  return job
 end
 
 function M._viewer_exited(buf, addr, code)

@@ -2,21 +2,18 @@ local split_cmd = "enew"
 
 -- AI CLIs run in herdr-core terminals through hcmux (lua/hcmux): the buffer is
 -- only a view, so closing it or quitting nvim leaves the agent running, and the
--- session pickers re-attach to it. Falls back to a plain :terminal without `hc`.
+-- session pickers re-attach to it. There is no plain-terminal fallback: every
+-- agent is an hc pane (the terminal law, nvim/plugins/envi-control). Without
+-- `hc`, hcmux reports why and nothing starts.
 local function open_term(cmd, o)
   o = o or {}
   local ok, hcmux = pcall(require, "hcmux")
-  if ok and vim.fn.executable("hc") == 1 then
-    local where = ({ enew = "current", vsplit = "vsplit", split = "split" })[split_cmd] or "current"
-    local buf = hcmux.open(cmd, vim.tbl_extend("force", o, { where = where }))
-    if buf then
-      return buf
-    end
+  if not ok then
+    vim.notify("AI: hcmux is not loaded; agents run only in herdr-core", vim.log.levels.ERROR)
+    return nil
   end
-  vim.cmd(split_cmd)
-  vim.fn.termopen(cmd, { cwd = o.cwd })
-  vim.cmd("startinsert")
-  return vim.api.nvim_get_current_buf()
+  local where = ({ enew = "current", vsplit = "vsplit", split = "split" })[split_cmd] or "current"
+  return hcmux.open(cmd, vim.tbl_extend("force", o, { where = where }))
 end
 
 -- Live herdr-core terminals started for a tool, by session id.
@@ -162,6 +159,9 @@ return {
               title = config.label .. ": " .. item.title,
               labels = { ["herdr.nvim.tool"] = config.name, ["herdr.nvim.session"] = item.session_id },
             })
+            if not buf then
+              return -- hcmux already said why
+            end
             local var_name = config.buf_var or (config.name .. "_session_id")
             vim.api.nvim_buf_set_var(buf, var_name, item.session_id)
             vim.api.nvim_buf_set_var(buf, var_name .. "_title", item.title)
