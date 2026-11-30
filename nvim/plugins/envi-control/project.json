@@ -1,0 +1,10 @@
+{
+  "name": "envi-control",
+  "$comment": "Inert until the repo has an nx.json. nx-lua infers format, lint, typecheck, test and docs; check-keys and e2e are explicit.",
+  "tags": ["kind:lib", "lang:lua"],
+  "nx-lua": { "kind": "lib" },
+  "targets": {
+    "check-keys": { "command": "nvim -l scripts/check-keys.lua", "options": { "cwd": "{projectRoot}" } },
+    "e2e": { "command": "tests/e2e/run-config.sh", "options": { "cwd": "{projectRoot}" } }
+  }
+}
