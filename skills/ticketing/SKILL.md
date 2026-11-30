@@ -2,7 +2,7 @@
 name: ticketing
 description: Transform user intent into structured Jira tickets. Epics are technical Feature Charters; Tasks are Directives; Subtasks are evidence-based fulfilment requirements; Bugs use the canonical Directive description with reproduction and regression proof. Use to draft, refine, split, create, or update tickets, not to execute their implementation.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Ticketing — Claude Code
@@ -17,4 +17,4 @@ Hand approved inputs to the sibling [Han Solo skill](../han-solo/SKILL.md) for e
 
 ## Source alignment
 
-`~/.claude/skills` is canonical. `~/.codex/skills`, `~/.agents/skills`, `~/.pi/agent/skills` and `~/.dotfiles/skills` mirror it, except intentional harness-specific lines (for example Claude Code versus Codex tool names), which stay. Keep references/authoring.md identical across installed mirrors. EPIC.md mirrors Han Solo's canonical Epic template. DIRECTIVE.md mirrors ~/.claude/skills/batdd/templates/DIRECTIVE.md. Update distributed templates together; resolve drift before issuing work. This installation is self-contained and does not require Pi.
+`~/.dotfiles/skills` is canonical. `skill-catalog.py` links each skill from it into the harness skill directories (`~/.claude/skills` and `~/.agents/skills`); the links it once made in `~/.codex/skills` and `~/.pi/agent/skills` are legacy. Edit the canonical copy, never a harness link. Intentional harness-specific lines (for example Claude Code versus Codex tool names) stay. Keep references/authoring.md identical across installed copies. EPIC.md mirrors Han Solo's canonical Epic template. DIRECTIVE.md mirrors ~/.dotfiles/skills/batdd/templates/DIRECTIVE.md. Update distributed templates together; resolve drift before issuing work. This installation is self-contained and does not require Pi.
