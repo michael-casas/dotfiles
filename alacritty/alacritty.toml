@@ -1,0 +1,68 @@
+# Alacritty for envi: the window is full Neovim (envi) on herdr-core.
+# Shared settings only. The shell and every key binding live in os/<os>.toml,
+# which setup.sh links to ~/.config/alacritty/os.toml (see README.md).
+# Needs Alacritty 0.14.0 or later ([general] import, terminal.shell).
+
+[general]
+import = ["~/.config/alacritty/os.toml"]
+live_config_reload = true
+
+[env]
+ENVI_TERMINAL = "alacritty"
+
+[window]
+option_as_alt = "OnlyLeft" # macOS only: left Option is Alt (<M-…>), right Option types symbols
+padding = { x = 4, y = 4 }
+dynamic_padding = true
+decorations = "Full"
+dynamic_title = true # Neovim sets the title
+
+[font]
+size = 14.0
+normal = { family = "Cascadia Code NF", style = "Regular" }
+bold = { style = "Bold" }
+italic = { style = "Italic" }
+bold_italic = { style = "Bold Italic" }
+
+# Nordic (reduced_blue), the same palette as ghostty/config and
+# theme/theme.json's "nord" entry. check.sh fails if they drift apart.
+[colors.primary]
+background = "#242933"
+foreground = "#c0c8d8"
+
+[colors.cursor]
+text = "#242933"
+cursor = "#c0c8d8"
+
+[colors.selection]
+text = "#c0c8d8"
+background = "#2e3440"
+
+[colors.normal]
+black = "#191d24"
+red = "#bf616a"
+green = "#a3be8c"
+yellow = "#ebcb8b"
+blue = "#5e81ac"
+magenta = "#b48ead"
+cyan = "#8fbcbb"
+white = "#c0c8d8"
+
+[colors.bright]
+black = "#3b4252"
+red = "#c5727a"
+green = "#b1c89d"
+yellow = "#efd49f"
+blue = "#88c0d0"
+magenta = "#be9db8"
+cyan = "#9fc6c5"
+white = "#d8dee9"
+
+[scrolling]
+history = 0 # Neovim and herdr-core keep the scrollback
+
+[selection]
+save_to_clipboard = false
+
+[mouse]
+hide_when_typing = true
