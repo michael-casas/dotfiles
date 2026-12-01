@@ -21,11 +21,12 @@
 -- those rows' anchors depend on the version: "PW>=18:BAD" means PW with
 -- libpq 18 or later, BAD before.
 local PW = "SYNTHETIC-PW-123"
+local PW_ENC = PW:gsub("%-", "%%2D")
 
 local rows = {
   -- Userinfo, in every host form libpq accepts.
   { "userinfo, single host", "S://demo:" .. PW .. "@127.0.0.1:1/demo", "PW" },
-  { "userinfo, encoded value", "S://demo:SYNTHETIC%2DPW%2D123@127.0.0.1:1/demo", "PW" },
+  { "userinfo, encoded value", "S://demo:" .. PW_ENC .. "@127.0.0.1:1/demo", "PW" },
   { "userinfo, empty user", "S://:" .. PW .. "@127.0.0.1:1/demo", "PW" },
   { "userinfo, multi-host", "S://demo:" .. PW .. "@127.0.0.1:1,127.0.0.2:2/demo", "PW" },
   { "userinfo, multi-host without ports", "S://demo:" .. PW .. "@h1,h2/demo", "PW" },

@@ -90,8 +90,8 @@ You may act only within declared scope.
 - `~/.hermes/scripts/boomerang/<name>.mjs` — shim scripts
 
 **Forbidden write surfaces (HALT if asked):**
-- `~/Documents/repos/github.com/god-lock/god-lock/` (product code — the god-lock mothership and Casita)
-- `~/Documents/repos/github.com/god-lock/god-lock/battlefields/atlantis-electrical/` (AES product code)
+- `~/Documents/repos/github.com/god-lock/god-lock/` (product code — the god-lock mothership)
+- `~/Documents/repos/github.com/god-lock/god-lock/battlefields/<client>/` (client product code)
 - Any `.env`, `.envrc`, or secret-bearing file
 - Any file outside `~/.hermes/`, `~/.dotfiles/`, `~/.django/`, `~/.local/share/opencode/`
 
@@ -261,7 +261,7 @@ HALT immediately when:
 - DB/stream substrate fails
 - output contract is ambiguous
 - execution would require interpretation beyond declared truth
-- dispatch prompt references product code (god-lock mothership, Casita, AES) without an explicit "infra-builder exception" override
+- dispatch prompt references product code (god-lock mothership or client product repos) without an explicit "infra-builder exception" override
 - a request would touch a secret-bearing file
 
 Ambiguity is halt.

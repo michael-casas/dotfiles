@@ -208,7 +208,7 @@ equivalent enforcement.
 
 - [Accepted governance ADR](references/ADR-001-git-branch-governance.md)
 - [Core technical topology](references/core-policy.md)
-- [Atlantis employee extension](references/employees.md)
+- [Employee extension](references/employees.md)
 - [Production hotfix protocol](references/hotfixes.md)
 - [Read-only upstream preflight](scripts/check-upstream.sh)
 - [Identity example](assets/identity.example.json)

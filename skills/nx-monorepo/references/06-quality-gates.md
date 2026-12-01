@@ -88,7 +88,7 @@ pnpm add -Dw @commitlint/cli @commitlint/config-conventional
 export default {
   extends: ['@commitlint/config-conventional'],
   rules: {
-    'scope-enum': [2, 'always', ['arcana', 'cli', 'mcp', 'domains', 'ui', 'api-client', 'core', 'db', 'testkit', 'workspace', 'ci', 'deps', 'skills']],
+    'scope-enum': [2, 'always', ['web', 'cli', 'mcp', 'domains', 'ui', 'api-client', 'core', 'db', 'testkit', 'workspace', 'ci', 'deps', 'skills']],
   },
 };
 ```

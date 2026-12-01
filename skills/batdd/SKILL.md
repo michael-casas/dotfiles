@@ -36,9 +36,9 @@ profile does not require campaign-only orchestration; independent review remains
 Use [scripts/directive.gen.mjs](scripts/directive.gen.mjs) to render the canonical template. It uses Node.js built-ins only and resolves the template relative to the script, independent of the working directory.
 
 ```bash
-node /Users/mcasa_atlantis/.agents/skills/batdd/scripts/directive.gen.mjs input.json directive.md
+node ~/.agents/skills/batdd/scripts/directive.gen.mjs input.json directive.md
 # Or supply JSON on stdin and receive Markdown on stdout:
-node /Users/mcasa_atlantis/.agents/skills/batdd/scripts/directive.gen.mjs - < input.json
+node ~/.agents/skills/batdd/scripts/directive.gen.mjs - < input.json
 ```
 
 The optional output path must not already exist; parent directories must exist. Prefer the output argument to shell redirection when preserving an existing directive. Errors exit nonzero without emitting a directive.
@@ -71,7 +71,7 @@ Input is one flat JSON object. All values are nonempty strings. `scope` defaults
 Run the shim's focused check with:
 
 ```bash
-node --test /Users/mcasa_atlantis/.agents/skills/batdd/scripts/directive.gen.test.mjs
+node --test ~/.agents/skills/batdd/scripts/directive.gen.test.mjs
 ```
 
 ## Load the worker hot path

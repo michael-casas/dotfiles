@@ -69,6 +69,10 @@ For flows, architecture, state, or sequence diagrams, do not hand-build boxes-an
 - `input` - Must be used when the agent needs to collect user input on decisions, choices, preferences, triage, scope, or other structured feedback from within the artifact
 - `slides` - Create a deliberate presentation when slides are requested
 
+## DOT Decision tickets
+
+For DOT, read the Agent Wiki DOT Ticket Model. A Decision tracks an unanswered Lavish session. Scope the Decision to a topic. The agent prepares the questionnaire before the Decision moves to In Progress. Keep the questionnaire in the project’s ignored `.agent/` directory. Bind the Lavish session to the question set before the Decision moves to In Progress. Bind the Decision ticket ID to the same question set and Lavish session before the Decision moves to In Progress. The Decision ticket may be filed before its questionnaire and session binding are complete. A Decision can transition from In Progress to Done once no further Founder answers are needed and its causal tickets are resolved.
+
 ## Commands & rules
 
 - Run `npx -y lavish-axi <html-file>` to open or resume a Lavish Editor session. If the user explicitly ended the session from the browser, this refuses to reopen it and explains why instead of reopening uninvited - pass `--reopen` only when the user asks for further review or something important needs their visual attention

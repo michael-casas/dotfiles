@@ -30,11 +30,7 @@ Personal dotfiles repository for Michael Casas (mcasa_atlantis). Managed via bar
 │   │   └── ... (many more)
 │   ├── god-lock/            # GOD-LOCK-specific agent definitions
 │   └── AGENTS.md
-├── advisor/                 # Marketing/Sales/Strategy knowledge base
-│   ├── AES-SEO-and-Digital-Dominance.md
-│   ├── AES-Project-Proof-and-Authority-Framework.md
-│   ├── AES-Commercial-Service-Taxonomy.md
-│   └── AES-Company-Positioning-and-Marketing-Doctrine.md
+├── advisor/                 # External private marketing/sales/strategy knowledge base
 ├── skills/                  # Canonical agent skills, linked by skill-catalog.py
 ├── .agent/
 │   ├── SYSTEM.md            # Legacy full doc (31KB) — superceded by this journal
@@ -99,7 +95,7 @@ The former OpenCode skill library in `.agents/skills/` (SEO, copywriting, market
 
 ## Advisor Knowledge Base (`advisor/`)
 
-Strategic business and marketing doctrine for AES (Atlantis Electrical Systems):
+Strategic business and marketing doctrine (external private advisor knowledge base):
 - SEO & Digital Dominance strategy
 - Project Proof & Authority Framework
 - Commercial Service Taxonomy

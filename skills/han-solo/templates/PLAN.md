@@ -5,6 +5,7 @@ Epic introspection: <findings reference/date> | Delivery scope: <approved versio
 Authority: <approved assignment> | Delivery grant: <commit/push/readiness>
 Claim: <EPIC keys (1–3)> | Seat: <seat>
 Worktree: <leased treehouse slot path under `<repo>/.treehouse/`; lease holder> | Branch/base: <any name; SHA> | PR: <one URL per repository>
+DOT assignment, when applicable: <Work Order key, included issue keys, assigned thread, and its one PR number>.
 Directive source: <canonical BATDD template version/digest>
 
 ## Task checklist
@@ -35,6 +36,8 @@ Check an obligation only on its named evidence. A local check is not a Jira tran
 Each Epic commit records its Subtask SHAs here; a commit never embeds its own SHA. Checked means implementation delivered, not independently accepted. Nothing is final until review approves and the PR merges.
 
 ## Epic handoff
+
+For DOT, record the Epic’s linked Closeout Checklist key and the evidence for every checklist item before Epic Done.
 
 - [ ] Per claimed Epic: child inventory and acceptance coverage reconciled and recorded in its Epic commit.
 - [ ] Cross-task/repository integration and final required gates pass.

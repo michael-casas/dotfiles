@@ -33,7 +33,7 @@
 
 **The S8 chain is repo-wide law:** every surface (domain slice, feature, ui component, …)
 carries `<context>/test.[spec|e2e|steps].ts`. Scaffold the chain with
-`nx g @arcana-market/gen:test` (or a full ui component with `@arcana-market/gen:component` —
+`nx g @acme/gen:test` (or a full ui component with `@acme/gen:component` —
 atomic anatomy: `index.tsx` barrel, `ui.tsx` composition, `ui.stories.tsx`, plus the chain).
 Unit targets must exclude `test.e2e.ts`/`test.steps.ts` from their glob — layer bleed is a
 false-pass vector. Legacy `*.test.ts` / `index.steps.ts` files migrate as waves touch them.

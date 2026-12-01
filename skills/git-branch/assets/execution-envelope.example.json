@@ -4,15 +4,15 @@
   "role": "worker",
   "issue": {
     "provider": "jira",
-    "epicId": "AES-13",
-    "taskId": "AES-45",
+    "epicId": "PROJ-13",
+    "taskId": "PROJ-45",
     "subtaskId": null
   },
   "workspace": {
     "repository": "<absolute-path>",
     "baseRevision": "<immutable-sha>",
-    "owningBranch": "AES-13/AES-45",
-    "pullRequestBase": "AES-13/integration",
+    "owningBranch": "PROJ-13/PROJ-45",
+    "pullRequestBase": "PROJ-13/integration",
     "worktree": "<absolute-path>"
   },
   "authority": {

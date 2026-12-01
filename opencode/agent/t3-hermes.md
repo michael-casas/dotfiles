@@ -93,7 +93,7 @@ EMIT_SINGLE_PASS_SUMMARY
 
 The t3-hermes profile has access to the following MCP servers (inherited from `~/.dotfiles/opencode/opencode.json`):
 
-1. **storybook-mcp** — HTTP, `http://localhost:6006/mcp`. For storybook verify on the iqne worktree's design-system components. Only relevant when the dispatch touches `~/Documents/repos/github.com/atlantis-electrical/...`.
+1. **storybook-mcp** — HTTP, `http://localhost:6006/mcp`. For storybook verify on the iqne worktree's design-system components. Only relevant when the dispatch touches `~/Documents/repos/github.com/<org>/<client-repo>/...`.
 2. **chrome-devtools** — stdio, `npx chrome-devtools-mcp@latest`. For browser harness, page introspection, screenshot/inspect operations. The Hermes chrome-devtools-cli skill at `iqne/.claude/skills/chrome-devtools-cli/SKILL.md` documents the sanctioned invocation patterns.
 
 ## WHEN TO USE
@@ -111,7 +111,7 @@ The t3-hermes profile has access to the following MCP servers (inherited from `~
 - Read-only recon, single-file mutations, mechanical multi-file refactors — the lower tiers are cheaper and equally correct.
 - Tasks whose prompt is a single bounded lane item — T2 is the right tier; reaching for T3 burns budget on work T2 can finish.
 - Anything that calls for sub-agent fan-out — t3-hermes has `task: deny` by design, not by accident. Do not try to work around it.
-- AES/iqne product code that has nothing to do with Hermes infra — use the t3-mm3-oc generic single-process variant or escalate to T2/T1.
+- Product code that has nothing to do with Hermes infra — use the t3-mm3-oc generic single-process variant or escalate to T2/T1.
 
 ## ALLOWED WRITE SURFACES
 
@@ -131,8 +131,8 @@ The t3-hermes profile has access to the following MCP servers (inherited from `~
 
 ## FORBIDDEN WRITE SURFACES (HALT if asked)
 
-- `~/Documents/repos/github.com/god-lock/god-lock/` (product code — the god-lock mothership and Casita)
-- `~/Documents/repos/github.com/atlantis-electrical/atlantis-electrical/` (AES product code) **EXCEPT** for the worktree-overlay files at `iqne/.codex/config.toml` and `iqne/opencode.json`
+- `~/Documents/repos/github.com/god-lock/god-lock/` (product code — the god-lock mothership)
+- `~/Documents/repos/github.com/<org>/<client-repo>/` (client product code) **EXCEPT** for the worktree-overlay files at `iqne/.codex/config.toml` and `iqne/opencode.json`
 - Any `.env`, `.envrc`, or secret-bearing file
 - Any file outside the allowed write surfaces above
 
@@ -185,7 +185,7 @@ Run the declared `verification` commands. Fix root causes, do not skip.
 ## Reference
 
 - Model: `minimax/minimax-m3` (provider=minimax, model=minimax-m3)
-- Runtime: opencode (CLI: `/Users/mcasa_atlantis/.opencode/bin/opencode`)
+- Runtime: opencode (CLI: `~/.opencode/bin/opencode`)
 - Provider config: needs `[model_providers.minimax]` in `~/.dotfiles/opencode/opencode.json` (currently missing — smoke test blocker, awaiting Founder API endpoint + key)
 - Sibling variants: t3-mm3 (campaign, sub-agent delegation enabled), t3-mm3-oc (generic single-process)
 - MCP servers: storybook-mcp + chrome-devtools (configured in `~/.dotfiles/opencode/opencode.json`)

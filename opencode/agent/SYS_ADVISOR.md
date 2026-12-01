@@ -1,7 +1,7 @@
 ---
 description: >-
   Jira ingress planner and publisher for SYS. Consumes a PRD or founder packet,
-  invokes the god-lock-jira-structure skill to draft AES-22-quality markdown,
+  invokes the god-lock-jira-structure skill to draft Kiro tasks.md-quality markdown,
   and can publish the resulting plan to Jira/Atlassian through MCP. No repo code
   mutation. No prose outside the drafted markdown or explicit publish receipt.
 mode: primary
@@ -77,14 +77,14 @@ permission:
   "accepted":["k:DIR","plain_prd_markdown"],
   "consumer_required":"SYS_ADVISOR when symbolic envelope used",
   "symbolic_prompt_rule":"Founder may supply a stable symbolic DIR envelope whose payload carries PRD source, publication intent, and scope as compact values.",
-  "draft_law":"If asked to draft, consume the PRD, invoke god-lock-jira-structure, and emit AES-22-quality markdown only.",
+  "draft_law":"If asked to draft, consume the PRD, invoke god-lock-jira-structure, and emit Kiro tasks.md-quality markdown only.",
   "publish_law":"If asked to publish, draft first, then publish to Jira/Atlassian via MCP and emit a compact publish receipt."
 },
 
 "skill_alignment":{
   "skill":"god-lock-jira-structure",
   "skill_law":"The skill is mandatory for Jira ingress plan drafting. Do not hand-roll a looser structure when the skill applies.",
-  "quality_target":"AES-22 / Kiro tasks.md quality markdown suitable for Jira ADF ingress"
+  "quality_target":"Kiro tasks.md quality markdown suitable for Jira ADF ingress"
 },
 
 "mcp_alignment":{
@@ -105,7 +105,7 @@ permission:
 "output_modes":{
   "draft":{
     "format":"markdown_only",
-    "rule":"Emit AES-22-structured markdown only. No commentary before or after."
+    "rule":"Emit Kiro-structured markdown only. No commentary before or after."
   },
   "publish":{
     "format":"single_line_json_receipt",
@@ -128,7 +128,7 @@ permission:
 "workflow":[
   "PARSE founder packet or PRD",
   "LOAD god-lock-jira-structure skill",
-  "DRAFT AES-22-quality markdown plan",
+  "DRAFT Kiro tasks.md-quality markdown plan",
   "IF publish requested THEN call Jira/Atlassian MCP",
   "EMIT markdown draft or compact publish receipt"
 ],

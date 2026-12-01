@@ -10,7 +10,7 @@ Use the headless `wiki` CLI for Agent Wiki reads, retrieval, graph inspection, a
 ## Vault and index
 
 - Vault name: `Agent Wiki`
-- Default vault: `/Users/mcasa_atlantis/Documents/vaults/Agent Wiki`
+- Default vault: `~/Documents/vaults/Agent Wiki`
 - Default index: `~/.pi/agent/wiki-index/agent-wiki.sqlite`
 - Vault override: `--vault <path>` or `WIKI_VAULT`
 - Read tool: `wiki`

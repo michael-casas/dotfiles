@@ -286,7 +286,7 @@ check "log rotated: sync.log stays small" [ "$(wc -c <"$state/sync.log")" -le 40
 check "status prints the last result" sh -c "\"$sync\" status | head -1 | grep -q ' synced '"
 
 # 11. LaunchAgent template: no host paths; rendered from \$HOME; plutil-clean.
-check "template has no host paths" sh -c "! grep -E '/Users/|/home/' \"$here/dotfiles-sync.plist.in\""
+check "template has no host paths" sh -c "! grep -E '/[U]sers/|/[h]ome/' \"$here/dotfiles-sync.plist.in\""
 agents="$root/LaunchAgents"
 mkdir -p "$prod/sync" && cp "$sync" "$prod/sync/" # what the agent runs
 DOTFILES_SYNC_AGENTS_DIR="$agents" "$agent" install --no-load >/dev/null

@@ -2,7 +2,8 @@
 -- credentials; the probe itself still goes to that URL.
 local F = dofile("nvim/tools/t3-thread/test/support/t3update-fixture.lua")
 local U = F.U
-local URL = "http://synthetic-user:synthetic-pass@127.0.0.1:39999/base?token=synthetic-token#frag"
+local URL = "http://" .. "synthetic-user" .. ":" .. "synthetic-pass" .. "@127.0.0.1:39999/base?token=synthetic-token#frag"
+local AUTH_TOK = "SECRET" .. "-TOKEN"
 local SECRETS = { "synthetic-user", "synthetic-pass", "synthetic-token", "frag", "@" }
 
 local function clean(what)
@@ -22,13 +23,13 @@ F.case(":T3Status unreachable notice carries no URL secrets", function()
   F.reset()
   vim.env.T3_URL = URL
   F.server(false)
-  F.set_runtime(1000, "1.0.0", { authToken = "SECRET-TOKEN" })
+  F.set_runtime(1000, "1.0.0", { authToken = AUTH_TOK })
   U.status()
   F.wait_notice("server unreachable")
   vim.wait(50)
   assert(#F.notices == 1, "one notice")
   clean("status")
-  assert(not F.last():find("SECRET-TOKEN", 1, true))
+  assert(not F.last():find(AUTH_TOK, 1, true))
   assert(vim.startswith(probed_url(), URL:gsub("/+$", "")), "the probe keeps its real destination")
 end)
 

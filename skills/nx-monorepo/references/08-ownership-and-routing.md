@@ -8,7 +8,7 @@
 
 ```
 # .github/CODEOWNERS — ownership follows the project layout
-/apps/arcana/            @frontend-owners
+/apps/web/               @frontend-owners
 /apps/cli/ /apps/mcp/    @agent-runtime-owners
 /packages/domains/       @backend-owners
 /packages/db/            @backend-owners
@@ -86,7 +86,7 @@ For changes spanning multiple owned areas:
 
 ## Design — technical shape
 
-## Affected projects — @arcana-market/<pkg>: <change> (one line each)
+## Affected projects — @acme/<pkg>: <change> (one line each)
 
 ## Migration — how existing code moves
 

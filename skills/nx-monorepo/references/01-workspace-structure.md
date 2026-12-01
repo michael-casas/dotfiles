@@ -8,7 +8,7 @@
 - Two project surfaces: `apps/` (deployable orchestration) and `packages/` (reusable mechanics).
 - Flat project roots. No `packages/shared/*` nesting, no one-project-per-slice explosion.
 - Directory names carry **no org prefix**; the scope lives in the package name
-  (`packages/core` → `@arcana-market/core`).
+  (`packages/core` → `@acme/core`).
 - Every project gets `type:` / `scope:` / `layer:` tags; module boundaries are lint-enforced.
 - Directory = context, file = role (FILE-SYSTEM law): `schema.ts`, `model.ts`, `contracts.ts` —
   never `registry-schema.ts` inside `registry/`. Kebab-case directories. Barrel-only imports.
@@ -28,7 +28,7 @@ graph bug (Nx will usually flag the cycle; don't wait for it).
 ## Project naming
 
 - Directory: short, kebab-case, unprefixed — `apps/cli`, `packages/db`.
-- Package name: scoped — `"name": "@arcana-market/cli"` in `package.json`.
+- Package name: scoped — `"name": "@acme/cli"` in `package.json`.
 - Nx project name follows the package name via the `@nx/js` plugin inference.
 - Existing projects keep their names; the rule applies to new projects.
 
@@ -80,7 +80,7 @@ imports (drivers, env readers, provider SDKs).
 - Kebab-case directories, max nesting `{domain}/{slice}`.
 - Barrel-only imports across slices: consumers import `registry`'s `index.ts`, never
   `registry/internal/whatever.ts`.
-- Canonical text: Agent Wiki `standards/File System.md` (`casona-ai/governance/FILE-SYSTEM.md`).
+- Canonical text: Agent Wiki `standards/File System.md` (or workspace `governance/FILE-SYSTEM.md`).
 
 ## Config files quick anatomy
 

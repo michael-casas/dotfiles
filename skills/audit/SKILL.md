@@ -16,7 +16,7 @@ The cycle is stated once in PURITY (ratified 2026-10-07): the Agent Wiki's `stan
 ## Read first
 
 1. The nearest `AGENTS.md`/`CLAUDE.md`, your charter and its Amendments, the claim's Directives and frozen acceptance.
-2. `PURITY.md` and `AUDIT.md` in `/Users/mcasa_atlantis/Documents/vaults/Agent Wiki/standards/` through the `agent-wiki` skill (the cycle and findings contract; evidence hierarchy, verdict law, false-pass checklist, PR critic profile).
+2. `standards/PURITY.md` and `standards/AUDIT.md` from the Agent Wiki vault through the `agent-wiki` skill (`wiki` CLI, using its default vault or `WIKI_VAULT` / `--vault`) (the cycle and findings contract; evidence hierarchy, verdict law, false-pass checklist, PR critic profile).
 3. [references/process.md](references/process.md): the critic seat protocol, the findings contract and the owner's verification checklist.
 4. [references/gh-review.md](references/gh-review.md): the one-review `gh api` call and its checks.
 5. [assets/AUDIT_TEMPLATE.md](assets/AUDIT_TEMPLATE.md): the report, filled completely.

@@ -38,7 +38,7 @@ or invoking other Nx tooling because generator discovery is part of that workflo
 
 ## Workspace and process patterns
 
-The Arcana Market source includes opinionated workspace/process references. They are useful
+The bundled workspace/process references are opinionated examples. They are useful
 patterns, not global policy. Read one only when the repository already uses the relevant model
 or the user asks to introduce/evaluate it. Do not infer `apps/` versus `packages/`, changesets,
 pnpm, a branch model, BATDD, CODEOWNERS, or a particular CI layout from this skill.
@@ -71,8 +71,7 @@ Before creating or moving projects:
 
 ## Source and annexation
 
-Promoted from `arcana-market/arcana-market` at commit
-`648a641c307e3774ea5e0944fcae51723f702f4a`. The former standalone `nx-workspace`,
+Consolidated from an internal Nx monorepo reference. The former standalone `nx-workspace`,
 `nx-generate`, `nx-run-tasks`, `nx-plugins`, `nx-import`, `link-workspace-packages`, and
 `monitor-ci` skills are annexed under `references/operations/`. Their former entrypoints are
 plain `guide.md` references so they are not discovered as standalone skills. Extend those

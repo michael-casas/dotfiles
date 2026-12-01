@@ -74,7 +74,7 @@ test("threadMeta falls back to workspace basename and derives the required initi
   for (const [title, initials] of [
     [".dotfiles", "DS"],
     ["Workspace", "WO"],
-    ["ops-platform", "OP"],
+    ["open-platform", "OP"],
   ]) {
     const s = state(thread);
     assert.equal(
@@ -102,14 +102,14 @@ test("threadMeta disambiguates worktree folders matching the workspace basename 
       expected: "2/.dotfiles",
     },
     {
-      project: { title: "ops-platform", workspaceRoot: "/projects/renamed-repo" },
-      worktreePath: "/worktrees/seat-3/ops-platform/",
-      expected: "seat-3/ops-platform",
+      project: { title: "open-platform", workspaceRoot: "/projects/renamed-repo" },
+      worktreePath: "/worktrees/seat-3/open-platform/",
+      expected: "seat-3/open-platform",
     },
     {
-      project: { title: "ops-platform" },
-      worktreePath: "/worktrees/seat-3/ops-platform",
-      expected: "seat-3/ops-platform",
+      project: { title: "open-platform" },
+      worktreePath: "/worktrees/seat-3/open-platform",
+      expected: "seat-3/open-platform",
     },
     {
       project: { title: ".dotfiles", workspaceRoot: "/home/user/.dotfiles" },

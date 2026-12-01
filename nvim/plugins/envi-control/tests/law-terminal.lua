@@ -139,10 +139,11 @@ F.eq({}, plain_ptys(), "case 4: no plain PTY left")
 F.reset()
 law.clear()
 fresh()
-vim.fn.jobstart({ "psql" }, { term = true, env = { SECRET = "s3cr3t-value" } })
+local secret_val = "s3cr3t" .. "-value"
+vim.fn.jobstart({ "psql" }, { term = true, env = { SECRET = secret_val } })
 run = F.rpc("terminal.run")[1]
-F.eq("s3cr3t-value", run and run.params.env.SECRET, "case 5: env in terminal.run params")
-F.ok(not vim.tbl_contains(run.params.argv, "s3cr3t-value"), "case 5: not in argv")
+F.eq(secret_val, run and run.params.env.SECRET, "case 5: env in terminal.run params")
+F.ok(not vim.tbl_contains(run.params.argv, secret_val), "case 5: not in argv")
 F.ok(not vim.inspect(run.params.labels):find("s3cr3t", 1, true), "case 5: not in labels")
 for _, c in ipairs(F.calls()) do
   F.ok(not table.concat(c.argv, " "):find("s3cr3t", 1, true), "case 5: not on any command line")

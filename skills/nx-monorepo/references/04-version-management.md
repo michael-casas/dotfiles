@@ -37,7 +37,7 @@ pnpm changeset init
 
 Notes:
 
-- `updateInternalDependencies: "patch"` — when `@arcana-market/db` bumps, dependents that
+- `updateInternalDependencies: "patch"` — when `@acme/db` bumps, dependents that
   reference it get a patch bump automatically. This is the internal-consistency engine.
 - `privatePackages: { version: true, tag: true }` — private packages still get versions and git
   tags even without npm publishing; version history stays meaningful for internal packages.
@@ -57,8 +57,8 @@ A changeset file is plain markdown — reviewable, editable, mergeable:
 
 ```markdown
 ---
-'@arcana-market/ui': minor
-'@arcana-market/api-client': patch
+'@acme/ui': minor
+'@acme/api-client': patch
 ---
 
 Add Combobox primitive; regenerate client types for the new SearchListings operation.

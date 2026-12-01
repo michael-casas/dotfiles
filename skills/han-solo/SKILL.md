@@ -19,6 +19,8 @@ Honor the user's chosen model, reasoning, budget and concurrency. Do not hardcod
 
 Use the sibling [ticketing skill](../ticketing/SKILL.md) to prepare the Epic batch as technical Feature Charters, then deeply inspect each Epic before writing Task Directives. Each Subtask names one evidence-based fulfilment requirement of its Directive. Bugs retain the canonical Directive. Han Solo consumes approved tickets; it does not silently author new scope while implementing.
 
+For DOT, read the Agent Wiki DOT Ticket Model. Every Work Order has exactly one PR. Bind the Work Order’s PR number before handing it to the agent. Every item on the Epic’s Closeout checklist must be met before the Epic is declared Done.
+
 ## Read and execute
 
 1. Read [the execution contract](references/execution.md), applicable project instructions and the repository BATDD router/profile (or installed BATDD skill when no router exists) before planning or implementation.

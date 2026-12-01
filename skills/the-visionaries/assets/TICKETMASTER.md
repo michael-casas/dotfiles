@@ -19,8 +19,7 @@ one ticket", in Jira project `<KEY>`, under parent `<parent ticket key>`. Nothin
 2. One Subtask per row of the table, in three groups by title prefix, in this order:
    `[structure] ...`, `[behavior] ...`, `[taste] ...`. Each Subtask carries the row unchanged: the
    id, the anchor, the finding, the resolution, and the proof as its closing evidence.
-3. Link the Task to the parent ticket. Put it at the end of the queue: lowest priority the
-   project uses, ranked last in the backlog, not in the active sprint.
+3. Link the Task to the parent ticket. Use the opening priority set by the REP under the DOT Ticket Model and submit the Task with its actual parent relationship. Schedule a Subtask at its parent ticket’s priority. The Ticketmaster works only on DOT Jira tickets and issues.
 4. Read back every issue you created and compare it with its row.
 
 ## Do not

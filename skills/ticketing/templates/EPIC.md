@@ -58,6 +58,7 @@ After introspection, every approved child in the delivery scope is included or e
 - Aggregate gates: <resolved checks, integration, public surface, cleanup>.
 - Baseline exceptions: <accepted exceptions and authority, or none>.
 - Implementation finish: all required task receipts and aggregate proof, final PR heads verified, PRs ready for review.
+- DOT Closeout: <linked Closeout Checklist ticket and checklist evidence>. Every Epic gets one Closeout Checklist ticket. One Epic Closeout covers its child Tasks and Subtasks. Every item on the Epic’s Closeout checklist must be met before the Epic is declared Done.
 - Commits: one per Subtask (`Refs: <SUBTASK-KEY>`, or the repository's key convention), then one Epic commit with the reconciliation and Subtask SHAs.
 - Acceptance: independent PR review; Jira Done only after review approval and merge, by the authority holding those grants.
 

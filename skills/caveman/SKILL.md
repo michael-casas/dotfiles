@@ -111,7 +111,7 @@ If any box fails, edit the response in place before the tool call.
 The boxes are cheap — 5 seconds — and prevent the 600-word drift
 that's the actual failure mode.
 
-**Anti-pattern observed this session:** user asked discussion question about Casona product direction. Response opened "Yeah, this opens up. Let me think out loud because the move you just described is bigger than a skill — it's a product shape." Then 600+ words, 7 headers, 2 tables. Caveman skill loaded but did not compress. User didn't interrupt because content useful, but drift compounds next session unless gate explicit.
+**Anti-pattern observed this session:** user asked discussion question about product direction. Response opened "Yeah, this opens up. Let me think out loud because the move you just described is bigger than a skill — it's a product shape." Then 600+ words, 7 headers, 2 tables. Caveman skill loaded but did not compress. User didn't interrupt because content useful, but drift compounds next session unless gate explicit.
 
 **Test:** if you wrote response without skill_view loading caveman, would it look like this? If yes, skill not binding. If no, skill binding and you compressed.
 
@@ -138,7 +138,7 @@ tables, headers, sections ("Here's what I did", "Verification",
 
 Wrong: "I dispatched the charter to surface:46 which is the DSV4-pi
 worker in the Active Worktree workspace. The charter was 7.7 KB and
-covered the rename from casita-media to casona-ai including the
+covered the rename from old-org to new-org including the
 npm scope, the bundle ID, and the display name. The agent
 processed the dispatch and ran sed substitutions across 32 files.
 Verification: rg search returned 0 traces, prettier --write clean,

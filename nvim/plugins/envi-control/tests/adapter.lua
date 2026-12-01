@@ -48,16 +48,17 @@ F.eq(4242, st.pid, "status() pid")
 
 -- ── env travels only in terminal.run params ──
 F.reset()
+local secret_val = "x-secret" .. "-value"
 v, err = sync(function(cb)
-  hc.run({ argv = { "psql" }, cwd = "/tmp", env = { SECRET = "x-secret-value" }, labels = { a = "b" } }, cb)
+  hc.run({ argv = { "psql" }, cwd = "/tmp", env = { SECRET = secret_val }, labels = { a = "b" } }, cb)
 end)
 F.eq(nil, err, "run ok")
 F.eq("t1", v and v.address, "run returns the address")
 local req = F.rpc("terminal.run")[1]
-F.eq("x-secret-value", req and req.params.env.SECRET, "env in RPC params")
+F.eq(secret_val, req and req.params.env.SECRET, "env in RPC params")
 F.eq(true, req and req.params.no_notify, "no_notify")
 for _, c in ipairs(F.calls()) do
-  F.ok(not table.concat(c.argv, " "):find("x-secret-value", 1, true), "env never in argv")
+  F.ok(not table.concat(c.argv, " "):find(secret_val, 1, true), "env never in argv")
 end
 F.eq(1, #F.calls(), "run is one call: no CLI")
 

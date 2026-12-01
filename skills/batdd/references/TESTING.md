@@ -24,14 +24,14 @@ Use the global `agent-wiki` skill to read canonical notes when:
 - a compiled file is missing, invalid, stale, or contradictory;
 - authority, fidelity, N/A, repair, independence, or verdict meaning remains ambiguous.
 
-Canonical paths:
+Canonical paths (in the Agent Wiki vault, located via the `agent-wiki` skill):
 
-1. `/Users/mcasa_atlantis/Documents/vaults/Agent Wiki/standards/TESTING.md`
-2. `/Users/mcasa_atlantis/Documents/vaults/Agent Wiki/standards/GHERKIN.md`
-3. `/Users/mcasa_atlantis/Documents/vaults/Agent Wiki/standards/BATDD.md`
-4. `/Users/mcasa_atlantis/Documents/vaults/Agent Wiki/standards/AUDIT.md`
-5. `/Users/mcasa_atlantis/Documents/vaults/Agent Wiki/standards/Herdr Coordination.md` for orchestration authority (the Codex event-driven SPEC is superseded and historical)
-6. `/Users/mcasa_atlantis/Documents/vaults/Agent Wiki/standards/Git Branch Governance.md` for branch, worktree, and promotion law
+1. `~/Documents/vaults/Agent Wiki/standards/TESTING.md`
+2. `~/Documents/vaults/Agent Wiki/standards/GHERKIN.md`
+3. `~/Documents/vaults/Agent Wiki/standards/BATDD.md`
+4. `~/Documents/vaults/Agent Wiki/standards/AUDIT.md`
+5. `~/Documents/vaults/Agent Wiki/standards/Herdr Coordination.md` for orchestration authority (the Codex event-driven SPEC is superseded and historical)
+6. `~/Documents/vaults/Agent Wiki/standards/Git Branch Governance.md` for branch, worktree, and promotion law
 
 The Wiki defines doctrine. Repository `TESTING.md` resolves human-readable execution detail. The compiled profile and assignment are versioned, narrow projections for Worker execution. None may weaken their source.
 

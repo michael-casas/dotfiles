@@ -36,3 +36,61 @@ skills/twg/
 # --- Treehouse worktree pool ---
 .treehouse/
 /.treehouse
+
+# --- Nx / bun workspace ---
+node_modules/
+.nx/
+dist/
+tmp/
+coverage/
+*.tsbuildinfo
+
+# --- Monorepo projects ---
+.agent/
+.quarantine/
+projects/
+node_modules/
+.env
+dist/
+
+.nx/cache
+.nx/workspace-data
+.nx/migrate-runs
+
+# Next.js
+.next
+out
+
+# IDE
+.vscode/
+
+vitest.config.*.timestamp*
+*.tsbuildinfo
+
+.nx/polygraph
+.claude/worktrees
+.claude/settings.local.json
+.wcp-swift/
+**/.build/
+**/.swiftpm/
+*.xcresult
+xcuserdata/
+DerivedData/
+*.p12
+*.p8
+*.mobileprovision
+*.cer
+.netrc
+.treehouse/
+/.treehouse
+__pycache__/
+
+# Role run outputs and turn receipts (roles/CONTEXT.md)
+roles/*/output/
+roles/*/stages/*/output/
+# Engine-written mod types
+tools/frontline/needs-attention/.claude-plugin/types/
+cleanup/
+
+# Fixture server logs (pg-fixture.ts), local evidence only
+apps/daemon/evidence/*/postgres.log

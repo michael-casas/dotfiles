@@ -238,7 +238,7 @@ output.null = "#665c54"
 # Here's where you can provide a list of connection string aliases.
 # You can use it by passing the -D option. `pgcli -D example_dsn`
 [alias_dsn]
-# example_dsn = postgresql://[user[:password]@][netloc][:port][/dbname]
+# example_dsn = postgresql://<user>:<password>@<netloc>:<port>/<dbname>
 
 # Initial commands to execute when connecting to any database.
 [init-commands]

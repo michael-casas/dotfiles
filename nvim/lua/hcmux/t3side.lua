@@ -117,20 +117,36 @@ local function harness(thread)
   return "◇", "EnviT3Side_idle"
 end
 
+local known_badges = {
+  [".dotfiles"] = { "DS", 1 },
+  dotfiles = { "DS", 1 },
+  ["Agent Wiki"] = { "AW", 4 },
+  Workspace = { "WE", 5 },
+}
+
+do
+  local src = debug.getinfo(1, "S").source
+  if type(src) == "string" and src:sub(1, 1) == "@" then
+    local uv = vim.uv or vim.loop
+    local real = (uv and uv.fs_realpath(src:sub(2))) or vim.fn.fnamemodify(src:sub(2), ":p")
+    local repo_root = vim.fn.fnamemodify(real, ":h:h:h:h")
+    local private_badges = repo_root .. "/private/nvim/t3side-badges.lua"
+    if vim.fn.filereadable(private_badges) == 1 then
+      local ok, extra = pcall(dofile, private_badges)
+      if ok and type(extra) == "table" then
+        for k, v in pairs(extra) do
+          known_badges[k] = v
+        end
+      end
+    end
+  end
+end
+
 local function badge(project)
   local name = clean(project.name or project.id)
   local slug = name:match("([^/]+)$") or name
-  local known = {
-    [".dotfiles"] = { "DS", 1 },
-    dotfiles = { "DS", 1 },
-    ["ops-platform"] = { "OP", 2 },
-    ["symbios-systems"] = { "SS", 3 },
-    ["Agent Wiki"] = { "AW", 4 },
-    Workspace = { "WE", 5 },
-    ["atlantis-electrical"] = { "AE", 6 },
-  }
-  if known[slug] then
-    return unpack(known[slug])
+  if known_badges[slug] then
+    return unpack(known_badges[slug])
   end
   local initials = ""
   for word in slug:gmatch("[%w]+") do

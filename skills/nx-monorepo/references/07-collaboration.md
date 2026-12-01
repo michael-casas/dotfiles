@@ -112,7 +112,7 @@ suggestions — never block on style that a formatter or lint doesn't already en
 A breaking change to a shared package follows the expand → migrate → contract protocol:
 
 ```markdown
-## Breaking Change: @arcana-market/<pkg> vN
+## Breaking Change: @acme/<pkg> vN
 
 **Change:** removed `legacyThing()`
 **Migration:** before/after snippet

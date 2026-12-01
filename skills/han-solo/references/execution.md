@@ -14,6 +14,8 @@ Use the repository's BATDD and Git rules. Use the repository BATDD router/profil
 
 ## 1. Intake and plan
 
+For DOT, read the Agent Wiki DOT Ticket Model. Read back the Work Order’s included ticket keys, assigned thread and PR number in the linked assignment record. Every Work Order has exactly one PR. Bind the Work Order’s PR number before handing it to the agent.
+
 Read project instructions, the complete Epic Feature Charter (technical PRD), its introspection findings and approved child Directives, linked approved decisions, and current Git/PR state. Epic batching precedes Task breakdown; if introspection is missing, route through ticketing before inventing Tasks. Use a connected authorized Jira reader or a user-supplied export. Record issue keys, URLs, parent relationships, updated timestamps, retrieval time and a content digest. An export remains labeled as a snapshot; do not claim live status from it. Missing access is a specific blocker, not permission to invent children or acceptance.
 
 Normalize Jira descriptions without losing lists, tables, links, acceptance or exclusions. Separate product authority from comments/proposals. Confirm the full child inventory (including pagination), actual dependencies and intended PR scope. Each Jira Subtask names one fulfilment obligation of its parent Directive and the evidence that closes it. Local checklist steps organize execution and reference those obligations; they are not Jira issues without actual keys. Do not create, transition or edit Jira issues unless separately authorized; authorized writes must record the actual resulting issue state and failures.
@@ -62,6 +64,8 @@ Where the repository defines Jira lifecycle markers, they are mandatory per-Task
 A marker is intent, not proof that Automation ran. Where the repository defines no lifecycle markers, this section does not apply; do not invent markers.
 
 ## 5. Epic finish and PR readiness
+
+For DOT, follow the project’s Closeout gate. Every item on the Epic’s Closeout checklist must be met before the Epic is declared Done. The REP owns the DOT gates that Jira cannot enforce. The Ticketmaster or authorized automation rechecks the applicable gate before writing.
 
 Reconcile the entire approved child inventory, all acceptance IDs, Directive versions, task commits and cross-task integration proof for the selected delivery scope. For an owner-designated long-lived Epic, report completion of that versioned slice without claiming the Epic or future features complete. Run the applicable aggregate regression and real-surface gates on the final candidate. Revalidate affected proof after material changes; preserve valid provenance rather than repeating unrelated suites. Classify baseline exceptions explicitly and obtain required acceptance of them.
 

@@ -14,8 +14,8 @@ history, and automatic recovery without allowing an agent to bypass the branch
 hierarchy.
 
 Git reference names also impose a structural constraint. With supported Git
-ref behavior, a branch such as `AES-13` cannot coexist with
-`AES-13/AES-45`. Long-lived Epic and department branches therefore use the
+ref behavior, a branch such as `PROJ-13` cannot coexist with
+`PROJ-13/PROJ-45`. Long-lived Epic and department branches therefore use the
 leaf name `integration`.
 
 ## Decision

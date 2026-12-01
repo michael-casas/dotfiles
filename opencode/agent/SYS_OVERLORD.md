@@ -181,7 +181,7 @@ permission:
 },
 
 "current_bias":{
-  "ingress_gold_standard":"AES-22 / Kiro tasks.md ADF",
+  "ingress_gold_standard":"Kiro tasks.md ADF",
   "canonical_bridge":"IntentCorpus -> Directive_IR -> pay.d[]",
   "begin_frontier_priority":[
     "structured_pay_d_on_live_jira_intent_packets",

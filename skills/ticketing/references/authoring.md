@@ -2,13 +2,15 @@
 
 ## Classification and ownership
 
+For DOT, read the Agent Wiki DOT Ticket Model. Use its DOT issue types and link directions when drafting a DOT ticket. Documentation does not warrant a critic unless the REP requires one. Every Epic gets one Closeout Checklist ticket. Each standalone Task/Subtask set gets its own Closeout Checklist ticket. One Epic Closeout covers its child Tasks and Subtasks.
+
 - An Epic is a Feature Charter: a technical PRD for a coherent capability, covering problem, users, functional and non-functional requirements, measurable acceptance, boundaries and open decisions. Do not create an Epic for each implementation step.
 - A Bug is a violation of expected supported behavior. Its description is a completed canonical Directive with Class: fix. A standalone Bug does not need an artificial Epic. Link it to an existing feature Epic when that relationship is real and the project supports it.
 - A child Task is the canonical Directive and maps its obligations to Epic requirements and acceptance IDs. Use Class: feat, refactor, docs, test, or another appropriate Conventional Commit type; Jira issue type and commit class are separate fields.
 - A Jira Subtask is an evidence-based fulfilment requirement of its parent Directive: name one obligation, its Directive reference and the evidence that closes it. Assignment or tracking alone does not define a Subtask. Local checklist steps organize execution and map to those obligations; they are not Jira issues without actual keys. Do not create ticket noise for every test command or RED/GREEN phase.
 - Maintenance that is neither a feature nor a defect may be a standalone Task; explain classification rather than inventing a feature or Bug.
 
-Identify the owning repository and accountable owner. For Atlantis, ops-platform owns current Ops compatibility; the Nx monorepo owns its accepted shared domains/infrastructure. Cross-repository work names separate ownership and interface obligations. Do not infer completed annexation.
+Identify the owning repository and accountable owner. For multi-repo setups, name the legacy/compatibility repository versus the shared monorepo explicitly. Cross-repository work names separate ownership and interface obligations. Do not infer completed annexation.
 
 ## Intake
 
@@ -47,6 +49,8 @@ Do not prescribe a speculative fix as acceptance. Retain meaningful RED, frozen 
 
 ## Draft versus executable issuance
 
+For DOT, follow the Work Order rule. The Ticketmaster works only on DOT Jira tickets and issues. The REP creates the Work Order through the Ticketmaster. Use links for membership in every Work Order. Every Work Order has exactly one PR. Put the Work Order’s PR number in the Jira title. Put the same PR number on a labeled line in the Work Order’s Jira description. Bind the Work Order’s PR number before handing it to the agent.
+
 A ticket may be publishable before a worker/worktree/branch exists. State operational bindings as unassigned and execution status as NOT ISSUED, with the specific dispatch prerequisites; never invent a branch, PR or grant. Product ambiguities remain explicit open decisions. Such a ticket is not executable until those decisions and bindings are resolved.
 
 For an execution-ready Directive, replace every template placeholder and GHERKIN_REQUIRED sentinel with concrete source-backed behavior (or justified nonbehavioral proof), stable scenario IDs, protected boundaries, resolved proof commands/profile and delivery authority. The installed BATDD generator may render the template, but its output still requires the authoring step. Do not send unresolved scaffold output to an implementer.
@@ -54,6 +58,8 @@ For an execution-ready Directive, replace every template placeholder and GHERKIN
 Version material ticket/Directive amendments. At execution handoff, capture the approved source snapshot and immutable Directive identity. Inline issued behavior is provenance; the selected physical feature is the sole executable scenario source. Ticket authoring never changes frozen acceptance in an active run without its amendment authority.
 
 ## Publishing to Jira
+
+For DOT, read the Agent Wiki DOT Ticket Model. The Ticketmaster works only on DOT Jira tickets and issues. The REP owns the DOT gates that Jira cannot enforce. The Ticketmaster or authorized automation rechecks the applicable gate before writing. The Founder may override the priority of any ticket. The REP sets the opening priority based on the risk score. Higher risk means higher priority to resolve. Use the Risk-Tiered Review rubric for the risk score. Use the project’s valid Priority value for the score where the type exposes the field.
 
 A request to create/update specific Jira tickets authorizes that bounded publication. A request to draft tickets or create this skill does not. Respect existing authority without asking again. Discover project, issue types, parent field, required fields, allowed statuses and rich-text format from the available connector/API; do not assume English workflow names or field IDs.
 

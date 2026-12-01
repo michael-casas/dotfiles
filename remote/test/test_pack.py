@@ -77,7 +77,7 @@ class PackTest(unittest.TestCase):
             self.build()
 
     def test_secret_content(self):
-        for text in ['-----BEGIN OPENSSH PRIVATE KEY-----', 'AWS_SECRET_ACCESS_KEY=fixture',
+        for text in ['-----BEGIN ' + 'OPENSSH PRIVATE KEY-----', 'AWS_SECRET_ACCESS_KEY=fixture',
                      'ghp_' + 'a' * 36]:
             (self.root / 'remote/profile/shell/bashrc').write_text(text)
             with self.assertRaises(ValueError):

@@ -1,4 +1,4 @@
-# Atlantis Employee Extension
+# Employee Extension
 
 Use this reference only for repositories that opt into employee-managed Git.
 

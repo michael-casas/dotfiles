@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
@@ -33,3 +35,10 @@ chsh -s /opt/homebrew/bin/bash
 - `starship/starship.toml` — Prompt
 - `.agent/SYSTEM.md` — Full documentation
 
+
+## Private source and public copy
+
+- **Bitbucket is the source of truth.** The private repo `michael-casas/dotfiles` on Bitbucket holds every commit, including the Nx monorepo roots (`apps/`, `packages/`, `tools/`, `plugins/`, `wiki/`, ...). Land work there, on trunk `main`.
+- **The public GitHub copy is published only via `publish-public`.** Never push to GitHub directly. `bun run publish-public` (a dry run by default) builds the public tree from `HEAD`, runs the privacy scan on it, and creates one snapshot commit on top of GitHub `main`; `--push` publishes it as a plain fast-forward. GitHub history only grows.
+- **`visibility.json` is the rule.** Paths matching its `private` globs never leave Bitbucket; everything else is public. `publicOverrides` may publish a public source blob at a private target path (scanned like any other public file). Nx `visibility:*` tags must agree, and the file wins when they don't. `bun run privacy` must pass (no new secrets, private hosts, home paths or deny-listed names in public paths).
+- **Tickets go in Jira project DOT.**
